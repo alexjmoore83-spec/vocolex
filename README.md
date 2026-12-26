@@ -10,24 +10,25 @@ Everything runs **on this Mac**. No accounts, no cloud uploads, no telemetry. Th
 are lyric lookups on [LRCLIB](https://lrclib.net) (when you ask for lyrics) and one-time model
 downloads from Hugging Face.
 
+✨ **Studio Remix** lets you instantly re-balance any AI voice mix — vocal/music levels, **key shift**
+(±7 semitones, duration-preserving), **clarity** brightness restore and **natural** dynamics —
+and the audio updates in the UI and plays automatically. Ships with a beautiful multicolour icon,
+a full **dark mode**, and a standalone macOS app.
+
 ![Vocolex Studio](docs/screenshots/studio.png)
 
-| Library | Voice Lab | Mobile |
+| Library | Voice Lab | Dark mode |
 | --- | --- | --- |
-| ![Library](docs/screenshots/library.png) | ![Voice Lab](docs/screenshots/voice-lab.png) | ![Mobile](docs/screenshots/mobile-studio.png) |
+| ![Library](docs/screenshots/library.png) | ![Voice Lab](docs/screenshots/voice-lab.png) | ![Dark mode](docs/screenshots/studio-dark.png) |
 
 ---
 
 ## Quick start
 
-### As a macOS app (recommended)
-```bash
-cd /Users/alexmoore/Vocolex
-./build-mac-app.sh
-```
-
-This builds a standalone `.dmg` installer. Open it, drag `Vocolex.app` to Applications, then launch from there.
-The app runs the backend server automatically — no terminal needed.
+### macOS app (recommended — Apple Silicon)
+Grab the latest **`Vocolex-1.0.0-arm64.dmg`** from **[Releases](https://github.com/alexjmoore83-spec/vocolex/releases)**,
+open it, drag `Vocolex.app` to **Applications**, then launch. The app starts the backend
+server automatically — no terminal needed.
 
 ### From the terminal (development)
 ```bash
