@@ -158,6 +158,56 @@ def timbre_match(vocal: np.ndarray, reference: np.ndarray, intensity: float = 0.
 
 
 # ---------------------------------------------------------------------------
+# vocal level matching
+# ---------------------------------------------------------------------------
+
+def _frame_db(x: np.ndarray, win: float = 0.05, sr: int = audio.SR) -> np.ndarray:
+    hop = max(1, int(sr * win))
+    n = len(x) // hop
+    if n == 0:
+        return np.zeros(0, dtype=np.float64)
+    frames = np.asarray(x[: n * hop], dtype=np.float64).reshape(n, hop)
+    rms = np.sqrt(np.mean(frames ** 2, axis=1) + 1e-12)
+    return 20.0 * np.log10(rms + 1e-9)
+
+
+def match_vocal_level(conv: np.ndarray, reference: np.ndarray, *, max_gain: float = 12.0) -> tuple[np.ndarray, float]:
+    """Bring a converted vocal back to the original singer's level; returns (samples, gain dB).
+
+    Seed-VC and timbre_match both return peak-normalised audio, while a real vocal stem sits much
+    lower in the mix than the full song. Mixing them raw made the AI vocal 8-12 dB louder than the
+    singer it replaces and buried the instrumental. Compare loudness only on frames where both
+    vocals are singing, so silence in either render doesn't skew the match.
+    """
+    conv_f = audio.to_mono(conv).astype(np.float32)
+    ref_f = audio.to_mono(reference)
+    n = min(len(conv_f), len(ref_f))
+    if n < audio.SR:
+        return conv_f, 0.0
+    conv_db = _frame_db(conv_f[:n])
+    ref_db = _frame_db(ref_f[:n])
+    m = min(len(conv_db), len(ref_db))
+    if m == 0:
+        return conv_f, 0.0
+    conv_db, ref_db = conv_db[:m], ref_db[:m]
+    active = (ref_db > ref_db.max() - 35.0) & (conv_db > conv_db.max() - 35.0)
+    if int(active.sum()) < 4:
+        active = np.ones(m, dtype=bool)
+    conv_rms = float(np.sqrt(np.mean(np.square(10 ** (conv_db[active] / 20.0)))))
+    ref_rms = float(np.sqrt(np.mean(np.square(10 ** (ref_db[active] / 20.0)))))
+    if conv_rms < 1e-6 or ref_rms < 1e-6:
+        return conv_f, 0.0
+    gain = float(np.clip(ref_rms / conv_rms, 10 ** (-24 / 20.0), max_gain))
+    out = conv_f * gain
+    peak = float(np.max(np.abs(out))) if out.size else 0.0
+    if peak > 0.97:
+        # keep the saved vocal stem below clipping; the final mix has its own limiter
+        gain *= 0.97 / peak
+        out = conv_f * gain
+    return out.astype(np.float32), round(20.0 * np.log10(max(gain, 1e-9)), 2)
+
+
+# ---------------------------------------------------------------------------
 # end-to-end AI voice job
 # ---------------------------------------------------------------------------
 
@@ -211,12 +261,18 @@ def run_voice_job(job_id: str, track_id: str, voice_id: str, params: dict[str, A
 
     setp(89, "Mixing your voice with the instrumental…")
     if engine == "seed-vc":
-        conv = audio.decode_audio(converted_wav, mono=True)
+        conv = audio.to_mono(audio.decode_audio(converted_wav, mono=True))
     else:
-        source = audio.decode_audio(voc_path, mono=True)
-        ref = audio.decode_audio(voice["sample_path"], mono=True)
+        source = audio.to_mono(audio.decode_audio(voc_path))
+        ref = audio.to_mono(audio.decode_audio(voice["sample_path"]))
         setp(78, "Shaping the vocal tone to match your sample…")
         conv = timbre_match(source, ref, intensity=max(0.4, cfg_rate))
+
+    # The converted vocal is peak-normalised; put it back at the original singer's level so
+    # "0 dB vocal" means "as loud as the singer you replaced" and the band stays audible.
+    ref_vocal = audio.to_mono(audio.decode_audio(voc_path))
+    conv, level_match_db = match_vocal_level(conv, ref_vocal)
+    setp(92, "Balancing your voice with the band…")
 
     # 3) mix + save
     inst = audio.decode_audio(inst_path)
@@ -252,6 +308,7 @@ def run_voice_job(job_id: str, track_id: str, voice_id: str, params: dict[str, A
         engine=engine,
         settings={
             "steps": steps, "cfg": cfg_rate, "vocal_gain_db": vocal_gain_db, "inst_gain_db": inst_gain_db,
+            "level_match_db": level_match_db,
             "fallback_reason": fallback_reason or None, "fallback": engine != "seed-vc",
         },
     )

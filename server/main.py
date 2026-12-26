@@ -741,6 +741,12 @@ def delete_mix_endpoint(mix_id: str) -> dict[str, Any]:
     if not m:
         raise HTTPException(404, "Mix not found")
     db.delete_mix(mix_id)
+    # Mix files are named after a separate random id, so remove the recorded paths themselves
+    # (plus any legacy files that used the mix id).
+    for recorded in (m.get("path"), m.get("vocal_path")):
+        if recorded:
+            for p in (Path(recorded), Path(recorded).with_suffix(".mp3")):
+                p.unlink(missing_ok=True)
     for p in config.MIXES_DIR.glob(f"{mix_id}*"):
         p.unlink(missing_ok=True)
     return {"ok": True}

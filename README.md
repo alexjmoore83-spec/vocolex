@@ -88,7 +88,10 @@ model files (≈2.3 GB in `voice-engine/checkpoints/`) are already installed and
   caps it at 20 s.
 - In Studio → **My Voice**, pick a profile, adjust likeness, detail (12 / 20 / 30 steps) and gains.
   Seed-VC performs **zero-shot singing voice conversion** of the lead vocal and mixes it over the
-  instrumental. The result lands in My Mixes with MP3/WAV + vocal-only preview.
+  instrumental. The converted vocal is automatically brought back to the original singer's loudness
+  (Seed-VC returns peak-normalised audio), so the **Voice 0 dB** default keeps the song's original
+  vocal/instrumental balance — the Voice slider is a boost or cut relative to the singer replaced.
+  The result lands in My Mixes with MP3/WAV + vocal-only preview.
 - An honest time estimate is shown before you start and the job runs in the background with live
   progress in the panel and the activity bell.
 - A consent checkbox is required: only use your own voice or one you have explicit permission to use.
@@ -116,6 +119,7 @@ mobile bottom nav).
 | Karaoke take mixing | a couple of seconds after you stop |
 | Imported take + auto-align | a few seconds |
 | **My Voice @ 12 steps (Fast)** | **42.6 s song → 293 s (≈4.9 min), i.e. ≈7× song length** |
+| **My Voice @ 12 steps, real song** | **3:54 song (removed removed) → 30 min 23 s, i.e. ≈7.8× song length** |
 | My Voice @ 20 steps (Balanced) | budget ≈10× song length (e.g. ~40 min for a 4-minute song) |
 | My Voice @ 30 steps (Best) | budget ≈14× song length |
 
