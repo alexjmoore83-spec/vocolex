@@ -88,7 +88,7 @@ export default function Sidebar({ page, onNavigate, counts, health }: Props) {
           <span style={{ background: "#79D8FF" }} />
           <span style={{ background: "#7EE8D2" }} />
           <span style={{ background: "#FFD27D" }} />
-          <em>made to sparkle</em>
+          <em>Alex @ 2026</em>
           <Disc3 size={13} />
         </div>
       </div>

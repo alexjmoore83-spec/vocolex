@@ -1,8 +1,10 @@
 # Vocolex ✦ Your voice, but make it magic.
 
+**By Alex @ 2026**
+
 A local AI karaoke & voice studio for macOS. Import a song, sing along with synced lyrics, strip the
 original singer out, record your own take, drop in a voice memo from your phone, or let AI re-sing the
-whole track in a voice you choose — all inside a pastel, multicolour, very pink interface.
+whole track in a voice you choose — all inside a beautiful, multicolour gradient interface.
 
 Everything runs **on this Mac**. No accounts, no cloud uploads, no telemetry. The only network calls
 are lyric lookups on [LRCLIB](https://lrclib.net) (when you ask for lyrics) and one-time model
