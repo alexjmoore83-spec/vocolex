@@ -5,6 +5,7 @@ import {
   Download,
   FileMusic,
   Info,
+  Loader2,
   MicVocal,
   Music2,
   Sparkles,
@@ -12,6 +13,7 @@ import {
   TriangleAlert,
   WandSparkles,
 } from "lucide-react";
+import { api } from "../api";
 import type { Mix } from "../types";
 import CoverArt from "../components/CoverArt";
 import MiniPlayer from "../components/MiniPlayer";
@@ -23,6 +25,7 @@ interface Props {
   search: string;
   onDelete: (mix: Mix) => void;
   onGoStudio: () => void;
+  onMixUpdate?: (mix: Mix) => void;
 }
 
 type Filter = "all" | "karaoke" | "import" | "ai_voice";
@@ -47,10 +50,13 @@ function KindIcon({ kind }: { kind: Mix["kind"] }) {
   return <Music2 size={13} />;
 }
 
-export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio }: Props) {
+export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio, onMixUpdate }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
   const [vocalOpen, setVocalOpen] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [remixId, setRemixId] = useState<string | null>(null);
+  const [remixParams, setRemixParams] = useState({ vocalGain: 0, instGain: 0, keySemitones: 0, clarity: 55, natural: 35 });
+  const [remixing, setRemixing] = useState(false);
 
   const counts = useMemo(
     () => ({
@@ -73,6 +79,26 @@ export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio 
   }, [mixes, filter, search]);
 
   const totalSecs = mixes.reduce((s, m) => s + (m.duration || 0), 0);
+
+  const handleRemix = async () => {
+    if (!remixId || remixing) return;
+    setRemixing(true);
+    try {
+      const updated = await api.remixMix(remixId, {
+        vocal_gain_db: remixParams.vocalGain,
+        inst_gain_db: remixParams.instGain,
+        key_semitones: remixParams.keySemitones,
+        clarity: remixParams.clarity,
+        natural: remixParams.natural,
+      });
+      onMixUpdate?.(updated);
+      setRemixId(null);
+    } catch (err) {
+      console.error("Remix failed:", err);
+    } finally {
+      setRemixing(false);
+    }
+  };
 
   return (
     <div className="page mixes-page">
@@ -245,6 +271,46 @@ export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio 
                       <MiniPlayer src={`${m.vocal_url}?t=${encodeURIComponent(m.created_at)}`} wave={m.vocal_wave || []} tone="vocals" bars={44} compact />
                     </div>
                   )}
+
+                  {remixId === m.id && m.kind === "ai_voice" && (
+                    <div className="mix-card__remix">
+                      <div className="remix-grid">
+                        <div className="remix-row">
+                          <label>Voice (dB)</label>
+                          <input type="range" min={-18} max={18} step={0.5} value={remixParams.vocalGain} onChange={(e) => setRemixParams({ ...remixParams, vocalGain: Number(e.target.value) })} />
+                          <span>{remixParams.vocalGain > 0 ? "+" : ""}{remixParams.vocalGain}</span>
+                        </div>
+                        <div className="remix-row">
+                          <label>Music (dB)</label>
+                          <input type="range" min={-12} max={6} step={0.5} value={remixParams.instGain} onChange={(e) => setRemixParams({ ...remixParams, instGain: Number(e.target.value) })} />
+                          <span>{remixParams.instGain > 0 ? "+" : ""}{remixParams.instGain}</span>
+                        </div>
+                        <div className="remix-row">
+                          <label>Key (semitones)</label>
+                          <input type="range" min={-7} max={7} step={1} value={remixParams.keySemitones} onChange={(e) => setRemixParams({ ...remixParams, keySemitones: Number(e.target.value) })} />
+                          <span>{remixParams.keySemitones > 0 ? "+" : ""}{remixParams.keySemitones}</span>
+                        </div>
+                        <div className="remix-row">
+                          <label>Clarity (%)</label>
+                          <input type="range" min={0} max={100} step={5} value={remixParams.clarity} onChange={(e) => setRemixParams({ ...remixParams, clarity: Number(e.target.value) })} />
+                          <span>{remixParams.clarity}</span>
+                        </div>
+                        <div className="remix-row">
+                          <label>Natural (%)</label>
+                          <input type="range" min={0} max={100} step={5} value={remixParams.natural} onChange={(e) => setRemixParams({ ...remixParams, natural: Number(e.target.value) })} />
+                          <span>{remixParams.natural}</span>
+                        </div>
+                      </div>
+                      <div className="remix-actions">
+                        <button type="button" className="gradient-btn gradient-btn--sm" onClick={() => void handleRemix()} disabled={remixing}>
+                          {remixing ? <Loader2 size={14} className="spin" /> : <Sparkles size={14} />} {remixing ? "Remixing…" : "Apply changes"}
+                        </button>
+                        <button type="button" className="text-btn text-btn--muted" onClick={() => setRemixId(null)} disabled={remixing}>
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="mix-card__side">
@@ -262,6 +328,29 @@ export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio 
                       aria-pressed={vocalOpen === m.id}
                     >
                       <MicVocal size={14} /> {vocalOpen === m.id ? "Hide vocal" : "Vocal only"}
+                    </button>
+                  )}
+                  {m.kind === "ai_voice" && (
+                    <button
+                      type="button"
+                      className={cn("soft-btn soft-btn--sm", remixId === m.id && "is-active")}
+                      onClick={() => {
+                        if (remixId === m.id) setRemixId(null);
+                        else {
+                          setRemixId(m.id);
+                          const s = m.settings || {};
+                          setRemixParams({
+                            vocalGain: Number(m.vocal_gain_db || 0),
+                            instGain: Number(m.inst_gain_db || 0),
+                            keySemitones: Number(s.key_semitones || 0),
+                            clarity: Number(s.clarity ?? 55),
+                            natural: Number(s.natural ?? 35),
+                          });
+                        }
+                      }}
+                      aria-pressed={remixId === m.id}
+                    >
+                      <WandSparkles size={14} /> {remixId === m.id ? "Hide studio" : "Edit"}
                     </button>
                   )}
                   <div className="mix-card__danger">

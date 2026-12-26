@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import audio, config, db, lyrics, seed, separation, voice
+from . import audio, config, db, lyrics, seed, separation, studio, voice
 
 MEDIA_TYPES = {
     ".mp3": "audio/mpeg", ".wav": "audio/wav", ".flac": "audio/flac", ".ogg": "audio/ogg",
@@ -40,6 +40,8 @@ async def lifespan(app: FastAPI):
     db.prune_jobs()
     seed.seed_if_empty()
     voice.cleanup_job_files()
+    studio.backfill_voices()
+    studio.upgrade_legacy_mixes()
     print(f"[vocolex] ready · {len(db.list_tracks())} tracks · voice engine: {voice.voice_engine_info()['name']}", flush=True)
     yield
 
@@ -269,6 +271,45 @@ class VoiceBody(BaseModel):
     vocal_gain_db: float = Field(default=0.0, ge=-18.0, le=18.0)
     inst_gain_db: float = Field(default=0.0, ge=-18.0, le=12.0)
     title: str | None = None
+
+
+class RemixBody(BaseModel):
+    vocal_gain_db: float = Field(default=0.0, ge=-18.0, le=18.0)
+    inst_gain_db: float = Field(default=0.0, ge=-18.0, le=12.0)
+    key_semitones: int = Field(default=0, ge=-7, le=7)
+    clarity: int = Field(default=55, ge=0, le=100)
+    natural: int = Field(default=35, ge=0, le=100)
+
+
+# ---------------------------------------------------------------------------
+# remix endpoint
+# ---------------------------------------------------------------------------
+
+
+@app.patch("/api/mixes/{mix_id}")
+def remix_mix(mix_id: str, body: RemixBody) -> dict[str, Any]:
+    """Re-render a My Voice mix with new clarity, naturalness, key shift and gain."""
+    m = db.get_mix(mix_id)
+    if not m:
+        raise HTTPException(404, "Mix not found")
+    if m.get("kind") != "ai_voice":
+        raise HTTPException(400, "Remix controls are only available for My Voice mixes.")
+    try:
+        result = studio.rebuild_mix(
+            mix_id,
+            overrides={
+                "vocal_gain_db": body.vocal_gain_db,
+                "inst_gain_db": body.inst_gain_db,
+                "key_semitones": body.key_semitones,
+                "clarity": body.clarity,
+                "natural": body.natural,
+            },
+        )
+        return mix_out(result)
+    except studio.RemixBusy as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(500, f"Remix failed: {str(exc)[:300]}") from exc
 
 
 # ---------------------------------------------------------------------------

@@ -65,6 +65,14 @@ export interface Mix {
   download_url: string;
 }
 
+export interface RemixParams {
+  vocal_gain_db?: number;
+  inst_gain_db?: number;
+  key_semitones?: number;
+  clarity?: number;
+  natural?: number;
+}
+
 export interface VoiceProfile {
   id: string;
   name: string;

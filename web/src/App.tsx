@@ -435,7 +435,7 @@ export default function App() {
             />
           )}
           {page === "mixes" && (
-            <MixesPage mixes={mixes} loaded={loaded.mixes} search={search} onDelete={(m) => void handleDeleteMix(m)} onGoStudio={() => navigate("studio")} />
+            <MixesPage mixes={mixes} loaded={loaded.mixes} search={search} onDelete={(m) => void handleDeleteMix(m)} onGoStudio={() => navigate("studio")} onMixUpdate={(updated) => setMixes((list) => list.map((m) => (m.id === updated.id ? updated : m)))} />
           )}
           {page === "voice-lab" && (
             <VoiceLabPage

@@ -89,6 +89,7 @@ CREATE TABLE IF NOT EXISTS mixes (
     voice_name TEXT,
     engine TEXT,
     settings_json TEXT,
+    stem_vocal_path TEXT,
     created_at TEXT NOT NULL
 );
 
@@ -112,9 +113,17 @@ CREATE INDEX IF NOT EXISTS idx_mixes_created ON mixes(created_at);
 """
 
 
+def _ensure_column(conn: sqlite3.Connection, table: str, column: str, ddl: str) -> None:
+    existing = {row[1] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+    if column not in existing:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")
+
+
 def init_db() -> None:
     with _LOCK, connect() as conn:
         conn.executescript(SCHEMA)
+        # Gentle migration for databases created before the remix studio existed.
+        _ensure_column(conn, "mixes", "stem_vocal_path", "TEXT")
 
 
 # ----------------------------------------------------------------------------
@@ -292,6 +301,43 @@ def create_mix(
 def delete_mix(mix_id: str) -> None:
     with _LOCK, connect() as conn:
         conn.execute("DELETE FROM mixes WHERE id = ?", (mix_id,))
+
+
+def update_mix_stem(mix_id: str, stem_vocal_path: str, settings: dict[str, Any]) -> dict[str, Any] | None:
+    """Store the converted vocal stem and remix settings for fast re-rendering."""
+    with _LOCK, connect() as conn:
+        conn.execute(
+            "UPDATE mixes SET stem_vocal_path = ?, settings_json = ? WHERE id = ?",
+            (stem_vocal_path, json.dumps(settings), mix_id),
+        )
+    return get_mix(mix_id)
+
+
+def update_mix_render(
+    mix_id: str,
+    wave: list[float],
+    vocal_wave: list[float],
+    vocal_gain_db: float,
+    inst_gain_db: float,
+    duration: float,
+    settings: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Update mix audio and remix settings after re-rendering."""
+    with _LOCK, connect() as conn:
+        conn.execute(
+            """UPDATE mixes SET wave_json = ?, vocal_wave_json = ?, vocal_gain_db = ?, inst_gain_db = ?,
+                              duration = ?, settings_json = ? WHERE id = ?""",
+            (
+                json.dumps(wave),
+                json.dumps(vocal_wave),
+                vocal_gain_db,
+                inst_gain_db,
+                duration,
+                json.dumps(settings),
+                mix_id,
+            ),
+        )
+    return get_mix(mix_id)
 
 
 # ----------------------------------------------------------------------------

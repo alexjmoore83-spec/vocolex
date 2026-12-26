@@ -14,7 +14,7 @@ from typing import Any
 import numpy as np
 from scipy import signal
 
-from . import audio, config, db, separation
+from . import audio, config, db, separation, studio
 
 _PROGRESS_RE = re.compile(r"^PROGRESS:(\d+):(.*)$")
 _ERROR_RE = re.compile(r"^ERROR:(.*)$")
@@ -277,6 +277,14 @@ def run_voice_job(job_id: str, track_id: str, voice_id: str, params: dict[str, A
     # 3) mix + save
     inst = audio.decode_audio(inst_path)
     duration = float(track.get("duration") or audio.probe_duration(track["file_path"]))
+    
+    # Build a clarity curve from the original vocal so we can restore presence later.
+    clarity_curve: list[list[float]] = []
+    try:
+        clarity_curve = studio.clarity_curve(conv, ref_vocal)
+    except Exception:  # noqa: BLE001
+        pass
+    
     mix = audio.mix_audio(
         inst, conv, vocal_gain_db=vocal_gain_db, inst_gain_db=inst_gain_db, offset_ms=0.0,
         polish=True, target_duration=duration,
@@ -285,9 +293,12 @@ def run_voice_job(job_id: str, track_id: str, voice_id: str, params: dict[str, A
     wav_path = config.MIXES_DIR / f"{mix_id}.wav"
     mp3_path = config.MIXES_DIR / f"{mix_id}.mp3"
     stem_mp3 = config.MIXES_DIR / f"{mix_id}_vocal.mp3"
+    stem_wav = config.MIXES_DIR / f"{mix_id}_vocal_stem.wav"
     setp(95, "Saving your finished song…")
     audio.save_mp3_and_wav(mix, wav_path, mp3_path)
     audio.encode_audio(audio.to_stereo(conv)[: len(mix)], stem_mp3, fmt="mp3")
+    # Save the converted vocal stem (level-matched) for instant remix without re-running Seed-VC.
+    audio.encode_audio(conv, stem_wav, fmt="wav")
 
     created = db.create_mix(
         track_id=track_id,
@@ -308,10 +319,13 @@ def run_voice_job(job_id: str, track_id: str, voice_id: str, params: dict[str, A
         engine=engine,
         settings={
             "steps": steps, "cfg": cfg_rate, "vocal_gain_db": vocal_gain_db, "inst_gain_db": inst_gain_db,
-            "level_match_db": level_match_db,
+            "level_match_db": level_match_db, "clarity_curve": clarity_curve,
+            "clarity": studio.DEFAULT_CLARITY, "natural": studio.DEFAULT_NATURAL, "key_semitones": 0,
             "fallback_reason": fallback_reason or None, "fallback": engine != "seed-vc",
         },
     )
+    # Update the mix with its saved vocal stem path so remix works instantly.
+    db.update_mix_stem(created["id"], str(stem_wav), created.get("settings_json") or {})
     final_stage = "Your version is ready ✨" if engine == "seed-vc" else "Ready with Lite timbre match (Seed-VC was unavailable)"
     setp(100, final_stage, status="done", mix_id=created["id"], result={"mix_id": created["id"], "engine": engine})
     return created

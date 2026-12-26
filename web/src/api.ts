@@ -3,6 +3,7 @@ import type {
   Job,
   LyricsCandidate,
   Mix,
+  RemixParams,
   Track,
   VoiceProfile,
 } from "./types";
@@ -178,5 +179,12 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+    }),
+
+  remixMix: (mixId: string, params: RemixParams) =>
+    request<Mix>(`/api/mixes/${mixId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(params),
     }),
 };
