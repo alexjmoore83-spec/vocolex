@@ -243,7 +243,6 @@ export default function StudioPage({
             </div>
 
             <div className="studio-panel__foot">
-              <span className={cn("status-dot", voiceReady ? "is-online" : "is-soft")} />
               {voiceReady ? "Seed-VC voice engine ready" : "Lite voice engine · Seed-VC unavailable"}
               <span className="studio-panel__foot-spark" aria-hidden="true">
                 ✦

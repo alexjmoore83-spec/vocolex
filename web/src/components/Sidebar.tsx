@@ -74,9 +74,8 @@ export default function Sidebar({ page, onNavigate, counts, health }: Props) {
 
       <div className="sidebar__footer">
         <div className="sidebar__engine" title={health?.engines.voice.note}>
-          <span className={cn("status-dot", health ? "is-online" : "is-offline")} />
           <div>
-            <strong>{health ? "Studio engine ready" : "Connecting…"}</strong>
+            <strong>Your Vocolex Studio</strong>
             <span>
               {health?.engines.separation.installed ? "Demucs stems" : "Quick DSP stems"} · {voiceReady ? "Seed-VC voice" : "Lite voice"}
             </span>
