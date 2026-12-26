@@ -65,9 +65,18 @@ def _j(value: str | None, default: Any = None) -> Any:
     if not value:
         return default
     try:
-        return json.loads(value)
+        parsed = json.loads(value)
     except Exception:
         return default
+    # Guard against double-encoded JSON (JSON string inside a JSON string).
+    if isinstance(parsed, str):
+        try:
+            inner = json.loads(parsed)
+            if isinstance(inner, (dict, list)):
+                return inner
+        except Exception:
+            pass
+    return parsed
 
 
 def _exists(path: str | None) -> bool:

@@ -3886,6 +3886,29 @@ html.dark-mode .activity-pop {
   border: 1px solid var(--line-strong);
 }
 
+html.dark-mode .activity-pop__head {
+  background: linear-gradient(135deg, rgba(176, 107, 255, 0.16), rgba(78, 195, 255, 0.10)), linear-gradient(135deg, #22173a, #1a122e);
+  border-bottom-color: var(--line);
+}
+
+html.dark-mode .activity-pop__head strong {
+  color: #fff;
+}
+
+html.dark-mode .activity-pop__head span {
+  color: #cfc3e4;
+}
+
+html.dark-mode .activity-pop__head .icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cfc3e4;
+}
+
+html.dark-mode .activity-pop__head .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
 html.dark-mode .card,
 html.dark-mode .player-card,
 html.dark-mode .track-card,

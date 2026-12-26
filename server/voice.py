@@ -325,7 +325,13 @@ def run_voice_job(job_id: str, track_id: str, voice_id: str, params: dict[str, A
         },
     )
     # Update the mix with its saved vocal stem path so remix works instantly.
-    db.update_mix_stem(created["id"], str(stem_wav), created.get("settings_json") or {})
+    _settings_dict = created.get("settings_json") or {}
+    if isinstance(_settings_dict, str):
+        try:
+            _settings_dict = json.loads(_settings_dict) or {}
+        except Exception:
+            _settings_dict = {}
+    db.update_mix_stem(created["id"], str(stem_wav), _settings_dict)
     final_stage = "Your version is ready ✨" if engine == "seed-vc" else "Ready with Lite timbre match (Seed-VC was unavailable)"
     setp(100, final_stage, status="done", mix_id=created["id"], result={"mix_id": created["id"], "engine": engine})
     return created

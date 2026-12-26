@@ -419,9 +419,19 @@ def _settings(m: dict[str, Any]) -> dict[str, Any]:
     if isinstance(raw, dict):
         return dict(raw)
     try:
-        return json.loads(raw)
+        parsed = json.loads(raw)
     except Exception:
         return {}
+    # Guard against double-encoded JSON (JSON string inside a JSON string).
+    if isinstance(parsed, str):
+        try:
+            inner = json.loads(parsed)
+            if isinstance(inner, dict):
+                return inner
+        except Exception:
+            pass
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
 
 
 def effective_params(m: dict[str, Any]) -> dict[str, Any]:

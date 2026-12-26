@@ -3055,7 +3055,25 @@ html.dark-mode .candidate:hover {
 }
 
 html.dark-mode .toast {
-  background: rgba(24, 17, 40, 0.94);
-  border-color: var(--line-strong);
+  background: linear-gradient(135deg, rgba(38, 27, 62, 0.97), rgba(28, 20, 48, 0.97));
+  border-color: rgba(200, 150, 255, 0.4);
   color: var(--ink);
+  box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(200, 150, 255, 0.18);
+}
+
+html.dark-mode .toast__copy strong {
+  color: #fff;
+}
+
+html.dark-mode .toast__copy p {
+  color: #cfc3e4;
+}
+
+html.dark-mode .toast__close {
+  color: #b3a5c8;
+}
+
+html.dark-mode .toast__close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
 }
