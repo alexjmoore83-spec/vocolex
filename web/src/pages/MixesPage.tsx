@@ -91,6 +91,8 @@ export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio,
         clarity: remixParams.clarity,
         natural: remixParams.natural,
       });
+      // The server now includes remixed_at in settings, which is used as cache key in audio_url
+      // This forces the browser to fetch fresh audio files
       onMixUpdate?.(updated);
       setRemixId(null);
     } catch (err) {

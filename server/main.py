@@ -112,6 +112,11 @@ def track_out(t: dict[str, Any]) -> dict[str, Any]:
 
 def mix_out(m: dict[str, Any]) -> dict[str, Any]:
     mid = m["id"]
+    # For cache-busting, use settings update time if available, else creation time
+    cache_key = m.get("created_at", "")
+    settings = _j(m.get("settings_json"), {}) or {}
+    if settings.get("remixed_at"):
+        cache_key = settings["remixed_at"]
     return {
         "id": mid,
         "track_id": m.get("track_id"),
@@ -129,9 +134,9 @@ def mix_out(m: dict[str, Any]) -> dict[str, Any]:
         "voice_id": m.get("voice_id"),
         "voice_name": m.get("voice_name"),
         "engine": m.get("engine"),
-        "settings": _j(m.get("settings_json"), {}) or {},
-        "audio_url": f"/api/mixes/{mid}/audio",
-        "vocal_url": f"/api/mixes/{mid}/vocal" if _exists(m.get("vocal_path")) else None,
+        "settings": settings,
+        "audio_url": f"/api/mixes/{mid}/audio?t={cache_key}",
+        "vocal_url": f"/api/mixes/{mid}/vocal?t={cache_key}" if _exists(m.get("vocal_path")) else None,
         "download_url": f"/api/mixes/{mid}/download",
     }
 
