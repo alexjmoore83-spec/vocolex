@@ -163,11 +163,6 @@ export default function TopBar({ greetingText, page, search, onSearchChange, onS
             </div>
           )}
         </div>
-
-        <div className="avatar" title="You're the star of this show">
-          <span>A</span>
-          <i />
-        </div>
       </div>
     </header>
   );

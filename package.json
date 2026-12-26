@@ -4,8 +4,7 @@
   "description": "Vocolex — Your voice, but make it magic",
   "author": "Alex @ 2026",
   "homepage": "./",
-  "main": "dist/electron/main.js",
-  "preload": "dist/electron/preload.js",
+  "main": "dist/main.js",
   "scripts": {
     "dev": "electron .",
     "build": "npm run build:web && npm run build:electron",
@@ -13,9 +12,8 @@
     "build:electron": "tsc -p tsconfig.electron.json",
     "pack": "electron-builder --dir",
     "dist": "npm run build:web && npm run build:electron && electron-builder",
-    "dist:mac": "npm run build:web && npm run build:electron && electron-builder -m"
+    "dist:mac": "npm run build:web && npm run build:electron && electron-builder --mac dir --arm64"
   },
-  "dependencies": {},
   "devDependencies": {
     "electron": "^31.0.0",
     "electron-builder": "^24.9.1",
@@ -27,12 +25,37 @@
     "appId": "com.alex2026.vocolex",
     "productName": "Vocolex",
     "files": [
-      "dist/",
-      "web/dist/",
-      "node_modules/",
-      ".venv/",
-      "voice-engine/",
-      "data/",
+      "dist/*.js",
+      "node_modules/**/*",
+      "icon-512.png",
+      "!server/**",
+      "!voice-engine/**",
+      "!data/**",
+      "!web/**",
+      "!.venv/**"
+    ],
+    "extraResources": [
+      "server",
+      {
+        "from": ".venv",
+        "to": "venv",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "voice-engine",
+        "to": "voice-engine",
+        "filter": ["**/*", "!.venv/**"]
+      },
+      {
+        "from": "voice-engine/.venv",
+        "to": "voice-engine/.venv",
+        "filter": ["**/*"]
+      },
+      "data",
+      {
+        "from": "web/dist",
+        "to": "web/dist"
+      },
       "icon-512.png"
     ],
     "directories": {
@@ -40,15 +63,13 @@
     },
     "mac": {
       "target": [
-        "dmg",
-        "zip"
+        "dir"
       ],
       "category": "public.app-category.music",
-      "icon": "icon-1024.png",
-      "hardenedRuntime": true,
+      "icon": "icon.icns",
+      "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "entitlements": "electron/entitlements.mac.plist",
-      "entitlementsInherit": "electron/entitlements.mac.plist"
+      "identity": null
     },
     "dmg": {
       "contents": [

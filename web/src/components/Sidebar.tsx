@@ -24,7 +24,36 @@ export default function Sidebar({ page, onNavigate, counts, health }: Props) {
     <aside className="sidebar">
       <button type="button" className="brand" onClick={() => onNavigate("studio")} aria-label="Vocolex home">
         <span className="brand__mark">
-          <Sparkles size={22} strokeWidth={2.2} />
+          <svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true">
+            <defs>
+              <linearGradient id="sb-vx-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FF5CA8" />
+                <stop offset="35%" stopColor="#B06BFF" />
+                <stop offset="70%" stopColor="#4EC3FF" />
+                <stop offset="100%" stopColor="#53E5C4" />
+              </linearGradient>
+              <radialGradient id="sb-vx-glow-tl" cx="0.22" cy="0.18" r="0.55">
+                <stop offset="0%" stopColor="#FFE07D" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#FFE07D" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="sb-vx-wave" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#FFE27A" />
+                <stop offset="50%" stopColor="#FFFFFF" />
+                <stop offset="100%" stopColor="#96FFEA" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="512" height="512" rx="132" fill="url(#sb-vx-bg)" />
+            <rect x="0" y="0" width="512" height="512" rx="132" fill="url(#sb-vx-glow-tl)" />
+            <path d="M126 144 C120 128, 132 112, 149 112 L182 112 C194 112, 204 120, 209 131 L276 308 L244 382 C239 393, 224 393, 219 382 L126 144 Z" fill="#FFFFFF" />
+            <path d="M386 144 C392 128, 380 112, 363 112 L330 112 C318 112, 308 120, 303 131 L236 308 L256 358 C261 370, 277 370, 282 358 L386 144 Z" fill="#EFFBFF" />
+            <g fill="url(#sb-vx-wave)">
+              <rect x="218" y="168" width="16" height="54" rx="8" opacity="0.92" />
+              <rect x="248" y="136" width="16" height="96" rx="8" />
+              <rect x="278" y="160" width="16" height="62" rx="8" opacity="0.92" />
+            </g>
+            <circle cx="388" cy="368" r="16" fill="#FFE07D" />
+            <circle cx="122" cy="362" r="12" fill="#98FFEA" />
+          </svg>
         </span>
         <span className="brand__text">
           <span className="brand__name">vocolex</span>

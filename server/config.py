@@ -1,12 +1,13 @@
 """Paths and engine configuration for the Vocolex backend."""
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SERVER_DIR = ROOT / "server"
-DATA_DIR = ROOT / "data"
+DATA_DIR = Path(os.environ["VOCELEX_DATA_DIR"]) if os.environ.get("VOCELEX_DATA_DIR") else ROOT / "data"
 TRACKS_DIR = DATA_DIR / "tracks"
 VOICES_DIR = DATA_DIR / "voices"
 MIXES_DIR = DATA_DIR / "mixes"
@@ -14,8 +15,12 @@ TMP_DIR = DATA_DIR / "tmp"
 DEMO_DIR = DATA_DIR / "demo"
 DB_PATH = DATA_DIR / "vocolex.db"
 
-WEB_DIST = ROOT / "web" / "dist"
-VENV_PY = ROOT / ".venv" / "bin" / "python"
+WEB_DIST = Path(os.environ["VOCELEX_WEB_DIST"]) if os.environ.get("VOCELEX_WEB_DIST") else ROOT / "web" / "dist"
+VENV_PY = (
+    ROOT / ".venv" / "bin" / "python"
+    if (ROOT / ".venv" / "bin" / "python").exists()
+    else ROOT / "venv" / "bin" / "python"
+)
 VOICE_PY = ROOT / "voice-engine" / ".venv" / "bin" / "python"
 VOICE_ENGINE_DIR = ROOT / "voice-engine"
 VOICE_HF_HOME = VOICE_ENGINE_DIR / "hf_home"

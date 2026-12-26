@@ -8,9 +8,21 @@ voice-engine/.venv/
 voice-engine/checkpoints/
 voice-engine/hf_home/
 
-# Node / frontend build
+# Node dependencies
+node_modules/
 web/node_modules/
+
+# Frontend build
 web/dist/
+
+# Electron build output & packaged app artifacts
+dist/
+dist/*.dmg
+dist/*.zip
+dist/*.blockmap
+dist/mac-arm64/
+dist/.icon-icns/
+dist/builder-*.yml
 
 # Local library data: SQLite DB, uploads, stems, mixes, voice samples, demos
 data/
