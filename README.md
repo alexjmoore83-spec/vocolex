@@ -26,8 +26,8 @@ a full **dark mode**, and a standalone macOS app.
 ## Quick start
 
 ### macOS app (recommended — Apple Silicon)
-Grab the latest **`Vocolex-1.0.0-arm64.dmg`** from **[Releases](https://github.com/alexjmoore83-spec/vocolex/releases)**,
-open it, drag `Vocolex.app` to **Applications**, then launch. The app starts the backend
+Grab the latest **`Vocolex-1.2.0-arm64-mac.zip`** from **[Releases](https://github.com/alexjmoore83-spec/vocolex/releases)**,
+unzip it, drag `Vocolex.app` to **Applications**, then launch. The app starts the backend
 server automatically — no terminal needed.
 
 ### From the terminal (development)

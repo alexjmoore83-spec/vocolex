@@ -2,13 +2,12 @@
 
 ## Installation
 
-### From DMG (easiest)
+### From the macOS app (easiest)
 
-1. Download `Vocolex-*.dmg` from releases
-2. Open the .dmg file
+1. Download the latest `Vocolex-*-arm64-mac.zip` from [Releases](https://github.com/alexjmoore83-spec/vocolex/releases)
+2. Unzip the file (double-click it in Finder)
 3. Drag **Vocolex.app** to the **Applications** folder
-4. Eject the .dmg
-5. Open **Applications** → **Vocolex** → double-click to launch
+4. Open **Applications** → **Vocolex** → double-click to launch
 
 > **First launch takes ~10 seconds** while the backend server starts.
 

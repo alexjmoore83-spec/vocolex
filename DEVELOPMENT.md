@@ -70,7 +70,7 @@ Or use the convenience script:
 ./start-dev.sh
 ```
 
-### 3. Build macOS App (.dmg installer)
+### 3. Build macOS App (.app bundle / zip)
 
 ```bash
 ./build-mac-app.sh
@@ -78,7 +78,10 @@ Or use the convenience script:
 npm run dist:mac
 ```
 
-Creates: `dist/Vocolex-*.dmg`
+Creates: `dist/mac-arm64/Vocolex.app` (bundle) — zip it with:
+```bash
+ditto -c -k --sequesterRsrc --keepParent dist/mac-arm64/Vocolex.app dist/Vocolex-x.y.z-arm64-mac.zip
+```
 
 ## Key Technologies
 
@@ -143,10 +146,10 @@ npx electron .  # Run locally
 
 ### Production Build
 ```bash
-npm run dist:mac   # Creates .dmg for distribution
+npm run dist:mac   # Packages the .app bundle
 ```
 
-Output: `dist/Vocolex-*.dmg` (ready to upload)
+Output: `dist/mac-arm64/Vocolex.app` (ready to zip & upload)
 
 ### Code Signing (macOS)
 Currently configured for development (unsigned). For distribution:

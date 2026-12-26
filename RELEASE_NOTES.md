@@ -1,1 +1,144 @@
-# Vocolex 1.0.0 — Release Notes\n\n**By Alex @ 2026** | Vocolex: Your voice, but make it magic.\n\n---\n\n## 🎉 What's New\n\n### Full Feature Set\n- ✅ **On-device AI Voice Studio** — Seed-VC voice conversion, fully local\n- ✅ **Karaoke with Synced Lyrics** — LRCLIB integration, record your takes\n- ✅ **Vocal Separation** — Demucs + Fast Source Separation\n- ✅ **Mix Studio** — Instant remix controls for voice/music gain, key shift, clarity, dynamics\n- ✅ **Dark Mode** — Full theme toggle with system preference support\n- ✅ **Standalone macOS App** — Zero terminal overhead, single-click launch\n- ✅ **Multi-voice Support** — Create and manage multiple voice samples\n- ✅ **Real-time Export** — MP3 and WAV formats, instant download\n\n### Studio Remix Controls (★ New in 1.0)\n- 🎚️ **Voice Level** — Adjust vocal volume (-18 to +18 dB)\n- 🎚️ **Music Level** — Adjust instrumental volume (-12 to +6 dB)\n- 🎵 **Key Shift** — Transpose pitch ±7 semitones (preserves duration)\n- ✨ **Clarity** — Brightness restore with high-frequency EQ (0–100%)\n- 🌊 **Natural** — Dynamics leveling for consistent vocal tone (0–100%)\n\nAll controls apply instantly — no need to re-run Seed-VC conversion!\n\n### Auto-Reload & Play\nAfter remixing, the audio updates in the UI without page refresh and plays automatically.\nCache-busting timestamp ensures fresh audio files every time.\n\n---\n\n## 📦 System Requirements\n\n- **macOS 11+** (Big Sur or later)\n- **Apple Silicon Mac** (M1, M2, M3, etc.) — Intel support coming in 2.0\n- **20 GB free disk space** (for Seed-VC models + data)\n- **Internet connection** (one-time model download, then fully offline)\n\n---\n\n## 🚀 Getting Started\n\n### Installation\n\n1. Download `Vocolex-1.0.0-arm64.dmg` from releases\n2. Open the .dmg → drag **Vocolex.app** to **Applications**\n3. Launch from Applications folder\n4. Wait ~10 seconds for backend to start\n5. Enjoy! 🎤\n\n### First Mix\n\n1. **Voice Lab** → **New Voice** → sing 30–60 seconds → **Create Voice**\n2. **Library** → pick a demo song → **New Mix** → select voice → **Create Mix**\n3. Wait 1–2 minutes for processing\n4. Use remix sliders → **Apply changes** → audio updates instantly!\n5. Download as MP3 or WAV\n\n---\n\n## 🎨 Visual Design\n\n### Brand Colors\n- Primary gradient: Pink `#FF6FB5` → Purple `#B879FF` → Cyan `#6FC8FF`\n- Light mode: Blush background `#FFF7FB`, ink `#3B2347`\n- Dark mode: Deep purple `#0F0A14`, soft lavender text `#F5E8FF`\n- Multicolor accents throughout the UI\n\n### Beautiful Icon\n- 512×512 px multicolor gradient \"V\" with voice wave accents\n- Also available: 1024px, 256px, 128px versions\n- Favicon in browser tab\n\n---\n\n## 🔐 Privacy & Security\n\n- **100% Local** — All audio processing on this Mac only\n- **No Accounts** — Zero login, no cloud upload\n- **No Telemetry** — Your data stays yours\n- **Data Location** — Everything in `~/Vocolex/data/` folder\n- **Network Calls** — Only for lyrics (LRCLIB) and model downloads (Hugging Face)\n\n---\n\n## ⚙️ Tech Stack\n\n| Component | Technology |\n|-----------|------------|\n| Frontend | React 18 + TypeScript + Vite |\n| Backend | FastAPI + SQLite |\n| Audio | ffmpeg, librosa, scipy, numpy |\n| Vocal Separation | Demucs v4 + Fast Source Separation |\n| Voice Conversion | Seed-VC (local ML model) |\n| App Shell | Electron (macOS) |\n\n---\n\n## 📊 Performance\n\n- **Voice Creation** — 7–60 seconds (Seed-VC)\n- **Voice Remix** — 30 seconds–2 minutes (re-renders mix without re-converting)\n- **Key Shift** — Duration preserved using ffmpeg asetrate + atempo\n- **Stem Separation** — ~5–30 seconds per song\n- **Karaoke Recording** — Real-time with minimal latency\n\n---\n\n## 🎵 Supported Formats\n\n- **Import** — MP3, WAV, FLAC, OGG (max 60 MB, 7 min cap)\n- **Export** — MP3 (compressed, ~2 MB), WAV (lossless, ~20 MB)\n- **Voice Sample** — WAV format (auto-converted from mic input)\n\n---\n\n## 🐛 Known Limitations\n\n- **Intel Macs** — Not supported yet (native arm64 binary only)\n- **Windows/Linux** — Planned for 2.0\n- **Song Length** — 7 minutes max per file (Seed-VC limitation)\n- **Seed-VC Speed** — Voice conversion takes 7–60 seconds (GPU accelerated, Apple Neural Engine on M-chips)\n- **Background Noise** — Affects voice sample quality; use a quiet room\n\n---\n\n## 🎯 Roadmap (Future Updates)\n\n### 2.0\n- [ ] Intel Mac support (x86_64 binary)\n- [ ] Windows port\n- [ ] Linux port\n- [ ] Real-time effects (reverb, EQ, compression)\n- [ ] Multi-layer voice blending\n- [ ] Batch processing (create mixes for multiple songs at once)\n- [ ] Cloud sync (optional, encrypted)\n\n### Ideas\n- Stem-by-stem editor (edit individual drum/bass/etc.)\n- Advanced pitch correction\n- Lyric video generation\n- MIDI export for DAW integration\n\n---\n\n## 🙏 Acknowledgments\n\n**Core Technologies:**\n- [Seed-VC](https://github.com/augmxnt/seedvc) — Voice conversion\n- [Demucs](https://github.com/facebookresearch/demucs) — Stem separation\n- [librosa](https://librosa.org) — Audio analysis\n- [FastAPI](https://fastapi.tiangolo.com) — Backend framework\n- [React](https://react.dev) — Frontend UI\n- [Electron](https://www.electronjs.org) — macOS app\n\n**Data Sources:**\n- [LRCLIB](https://lrclib.net) — Lyrics database\n- [Hugging Face](https://huggingface.co) — Model hosting\n\n**Design Inspiration:**\n- [Voxril](https://github.com/eginhard/voxril) — Architecture patterns\n- [singing-voice-studio](https://github.com/NaruseMioShiina/singing-voice-studio) — UI paradigm\n\n---\n\n## 💬 Support & Feedback\n\n- **Bug Reports** — See `README.md` → Feedback section\n- **Feature Requests** — Open a GitHub issue\n- **Contributing** — See `DEVELOPMENT.md`\n- **Getting Started** — See `GETTING_STARTED.md`\n\n---\n\n## 📄 License\n\nVocolex is provided as-is for personal use on this Mac. See `README.md` for detailed licensing.\n\n---\n\n**Made with ❤️ by Alex @ 2026**\n\n*Vocolex: Your voice, but make it magic.* ✨🎤\n"})
+# Vocolex 1.2 — Release Notes
+
+**By Alex @ 2026** | Vocolex: Your voice, but make it magic.
+
+---
+
+## 🎉 What's New in 1.2
+
+### Bug fixes
+- **My Mixes could appear empty** after a finished "My Voice" job — mix settings were
+  saved double-encoded, which crashed the API. Fixed at the source and the parser is
+  hardened so it can't happen again.
+- **Unreadable notifications in dark mode** — toasts now use high-contrast white text.
+- **Unreadable Studio activity popover** in dark mode — the header now has a proper dark,
+  high-contrast style.
+
+### Still from 1.0
+- ✅ **On-device AI Voice Studio** — Seed-VC voice conversion, fully local
+- ✅ **Karaoke with Synced Lyrics** — LRCLIB integration, record your takes
+- ✅ **Vocal Separation** — Demucs + Fast Source Separation
+- ✅ **Mix Studio** — Instant remix controls for voice/music gain, key shift, clarity, dynamics
+- ✅ **Dark Mode** — Full theme toggle with system preference support
+- ✅ **Standalone macOS App** — Zero terminal overhead, single-click launch
+- ✅ **Multi-voice Support** — Create and manage multiple voice samples
+- ✅ **Real-time Export** — MP3 and WAV formats, instant download
+
+### Studio Remix Controls
+- 🎚️ **Voice Level** — Adjust vocal volume (-18 to +18 dB)
+- 🎚️ **Music Level** — Adjust instrumental volume (-12 to +6 dB)
+- 🎵 **Key Shift** — Transpose pitch ±7 semitones (preserves duration)
+- ✨ **Clarity** — Brightness restore with high-frequency EQ (0–100%)
+- 🌊 **Natural** — Dynamics leveling for consistent vocal tone (0–100%)
+
+All controls apply instantly — no need to re-run Seed-VC conversion!
+
+### Auto-Reload & Play
+After remixing, the audio updates in the UI without page refresh and plays automatically.
+Cache-busting timestamp ensures fresh audio files every time.
+
+---
+
+## 📦 System Requirements
+
+- **macOS 11+** (Big Sur or later)
+- **Apple Silicon Mac** (M1, M2, M3, etc.) — Intel support coming in 2.0
+- **20 GB free disk space** (for Seed-VC models + data)
+- **Internet connection** (one-time model download, then fully offline)
+
+---
+
+## 🚀 Getting Started
+
+### Installation
+
+1. Download `Vocolex-1.2.0-arm64-mac.zip` from [Releases](https://github.com/alexjmoore83-spec/vocolex/releases)
+2. Unzip → drag **Vocolex.app** to **Applications**
+3. Launch from Applications folder
+4. Wait ~10 seconds for backend to start
+5. Enjoy! 🎤
+
+> **Note:** the Seed-VC voice model (~2.3 GB) is not bundled in the download — it is
+> downloaded automatically on your first "My Voice" run. This keeps the file under
+> GitHub's 2 GiB per-file limit.
+
+### First Mix
+
+1. **Voice Lab** → **New Voice** → sing 30–60 seconds → **Create Voice**
+2. **Library** → pick a song → **New Mix** → select your voice → **Create Mix**
+3. Wait 1–2 minutes for processing
+4. Use the remix sliders → **Apply changes** → audio updates & plays instantly
+5. Download as MP3 or WAV
+
+---
+
+## 🎨 Visual Design
+
+- Primary gradient: Pink `#FF5CA8` → Purple `#B06BFF` → Cyan `#4EC3FF` → Mint `#53E5C4`
+- Light mode: blush background `#FFF7FB`, ink `#3B2347`
+- Dark mode: deep purple `#0F0A14`, soft lavender text `#F5E8FF`
+
+---
+
+## 🔐 Privacy & Security
+
+- **100% Local** — All audio processing on this Mac only
+- **No Accounts** — Zero login, no cloud upload
+- **No Telemetry** — Your data stays yours
+- **Network Calls** — Only lyrics (LRCLIB) and one-time model downloads (Hugging Face)
+
+---
+
+## ⚙️ Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| Frontend | React 18 + TypeScript + Vite |
+| Backend | FastAPI + SQLite |
+| Audio | ffmpeg, librosa, scipy, numpy |
+| Vocal Separation | Demucs v4 + Fast Source Separation |
+| Voice Conversion | Seed-VC (local ML model) |
+| App Shell | Electron (macOS) |
+
+---
+
+## 📊 Performance
+
+- **Voice Creation** — 7–60 seconds (Seed-VC)
+- **Voice Remix** — 30 seconds–2 minutes (re-renders mix without re-converting)
+- **Key Shift** — duration preserved (ffmpeg asetrate + atempo)
+- **Stem Separation** — ~5–30 seconds per song
+
+---
+
+## 🎵 Supported Formats
+
+- **Import** — MP3, WAV, FLAC, OGG (max 60 MB, 7 min cap)
+- **Export** — MP3 (compressed) and WAV (lossless)
+- **Voice Sample** — recorded from mic or uploaded
+
+---
+
+## 🐛 Known Limitations
+
+- **Apple Silicon only** — Intel Macs not yet supported
+- **Song Length** — 7 minutes max per file
+- **Seed-VC Speed** — voice conversion takes 7–60 seconds (on-device, no cloud)
+- **Warm-up** — first "My Voice" run downloads the ~2.3 GB model
+
+---
+
+## 🙏 Acknowledgments
+
+- **Seed-VC** — voice conversion
+- **Demucs** — stem separation
+- **librosa / numpy / scipy / ffmpeg** — audio processing
+- **FastAPI / React / Electron** — app stack
+- **LRCLIB** — lyrics database
+- **Voxril** and **singing-voice-studio** — architecture & UI inspiration (credited in README)
+
+---
+
+**Made with ❤️ by Alex @ 2026**
+
+*Vocolex: Your voice, but make it magic.* ✨🎤
