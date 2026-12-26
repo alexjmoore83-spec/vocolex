@@ -44,7 +44,7 @@
       {
         "from": "voice-engine",
         "to": "voice-engine",
-        "filter": ["**/*", "!.venv/**"]
+        "filter": ["**/*", "!.venv/**", "!checkpoints/**", "!hf_home/**"]
       },
       {
         "from": "voice-engine/.venv",
