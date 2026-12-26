@@ -1,6 +1,7 @@
-import { AudioLines, Disc3, Heart, LibraryBig, MicVocal, ShieldCheck, Sparkles, WandSparkles } from "lucide-react";
+import { AudioLines, Disc3, Heart, LibraryBig, Moon, MicVocal, ShieldCheck, Sparkles, Sun, WandSparkles } from "lucide-react";
 import type { EngineHealth, PageId } from "../types";
 import { cn } from "../lib/format";
+import { useDarkMode } from "../hooks/useDarkMode";
 
 interface Props {
   page: PageId;
@@ -18,6 +19,7 @@ const NAV: Array<{ id: PageId; label: string; icon: typeof MicVocal; hint: strin
 
 export default function Sidebar({ page, onNavigate, counts, health }: Props) {
   const voiceReady = health?.engines.voice.seedvc_installed;
+  const [isDark, setDarkMode] = useDarkMode();
   return (
     <aside className="sidebar">
       <button type="button" className="brand" onClick={() => onNavigate("studio")} aria-label="Vocolex home">
@@ -82,6 +84,15 @@ export default function Sidebar({ page, onNavigate, counts, health }: Props) {
           </div>
           <ShieldCheck size={16} />
         </div>
+        <button
+          type="button"
+          className="sidebar__theme-toggle"
+          onClick={() => setDarkMode(!isDark)}
+          title={isDark ? "Light mode" : "Dark mode"}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {isDark ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
         <div className="sidebar__palette" aria-hidden="true">
           <span style={{ background: "#FF7DBB" }} />
           <span style={{ background: "#B48CFF" }} />

@@ -93,6 +93,68 @@
   color-scheme: light;
 }
 
+/* Dark mode theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0a14;
+    --ink: #f5e8ff;
+    --ink-2: #d4c5e8;
+    --ink-3: #b3a5c8;
+    --muted: #8878a0;
+    --line: rgba(200, 150, 255, 0.15);
+    --line-strong: rgba(200, 150, 255, 0.28);
+
+    --pink-soft: #3d1e35;
+    --lilac-soft: #2a1f4a;
+    --sky-soft: #1a3050;
+    --mint-soft: #1a3f38;
+    --peach-soft: #3a2515;
+    --lemon-soft: #3a3015;
+    --danger-soft: #3d1f28;
+
+    --grad-soft: linear-gradient(135deg, #3d1e35 0%, #2a1f4a 52%, #1a3050 100%);
+
+    --card: rgba(30, 20, 50, 0.6);
+    --card-solid: #1a0f30;
+    --shadow-sm: 0 8px 22px -14px rgba(0, 0, 0, 0.5);
+    --shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 36px 80px -34px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-pink: 0 16px 34px -14px rgba(255, 100, 180, 0.4);
+
+    color-scheme: dark;
+  }
+}
+
+/* Support for explicit dark mode toggle */
+html.dark-mode {
+  --bg: #0f0a14;
+  --ink: #f5e8ff;
+  --ink-2: #d4c5e8;
+  --ink-3: #b3a5c8;
+  --muted: #8878a0;
+  --line: rgba(200, 150, 255, 0.15);
+  --line-strong: rgba(200, 150, 255, 0.28);
+
+  --pink-soft: #3d1e35;
+  --lilac-soft: #2a1f4a;
+  --sky-soft: #1a3050;
+  --mint-soft: #1a3f38;
+  --peach-soft: #3a2515;
+  --lemon-soft: #3a3015;
+  --danger-soft: #3d1f28;
+
+  --grad-soft: linear-gradient(135deg, #3d1e35 0%, #2a1f4a 52%, #1a3050 100%);
+
+  --card: rgba(30, 20, 50, 0.6);
+  --card-solid: #1a0f30;
+  --shadow-sm: 0 8px 22px -14px rgba(0, 0, 0, 0.5);
+  --shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 36px 80px -34px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-pink: 0 16px 34px -14px rgba(255, 100, 180, 0.4);
+
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -699,6 +761,30 @@ svg {
 }
 .sidebar__palette svg {
   color: #d4a4e8;
+}
+
+.sidebar__theme-toggle {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  background: var(--line);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin: 0 auto 8px;
+}
+
+.sidebar__theme-toggle:hover {
+  background: var(--line-strong);
+  color: var(--pink);
+}
+
+.sidebar__theme-toggle svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* ==========================================================================
