@@ -278,29 +278,29 @@ export default function MixesPage({ mixes, loaded, search, onDelete, onGoStudio,
                     <div className="mix-card__remix">
                       <div className="remix-grid">
                         <div className="remix-row">
-                          <label>Voice (dB)</label>
+                          <label title="Vocal level">Voice</label>
                           <input type="range" min={-18} max={18} step={0.5} value={remixParams.vocalGain} onChange={(e) => setRemixParams({ ...remixParams, vocalGain: Number(e.target.value) })} />
-                          <span>{remixParams.vocalGain > 0 ? "+" : ""}{remixParams.vocalGain}</span>
+                          <span title="dB">{remixParams.vocalGain > 0 ? "+" : ""}{remixParams.vocalGain}</span>
                         </div>
                         <div className="remix-row">
-                          <label>Music (dB)</label>
+                          <label title="Instrumental level">Music</label>
                           <input type="range" min={-12} max={6} step={0.5} value={remixParams.instGain} onChange={(e) => setRemixParams({ ...remixParams, instGain: Number(e.target.value) })} />
-                          <span>{remixParams.instGain > 0 ? "+" : ""}{remixParams.instGain}</span>
+                          <span title="dB">{remixParams.instGain > 0 ? "+" : ""}{remixParams.instGain}</span>
                         </div>
                         <div className="remix-row">
-                          <label>Key (semitones)</label>
+                          <label title="Shift the entire song up or down in pitch">Key</label>
                           <input type="range" min={-7} max={7} step={1} value={remixParams.keySemitones} onChange={(e) => setRemixParams({ ...remixParams, keySemitones: Number(e.target.value) })} />
-                          <span>{remixParams.keySemitones > 0 ? "+" : ""}{remixParams.keySemitones}</span>
+                          <span title="semitones">{remixParams.keySemitones > 0 ? "+" : ""}{remixParams.keySemitones}🎵</span>
                         </div>
                         <div className="remix-row">
-                          <label>Clarity (%)</label>
+                          <label title="Brightness restore">Clarity</label>
                           <input type="range" min={0} max={100} step={5} value={remixParams.clarity} onChange={(e) => setRemixParams({ ...remixParams, clarity: Number(e.target.value) })} />
-                          <span>{remixParams.clarity}</span>
+                          <span title="%">{remixParams.clarity}</span>
                         </div>
                         <div className="remix-row">
-                          <label>Natural (%)</label>
+                          <label title="Dynamics leveling">Natural</label>
                           <input type="range" min={0} max={100} step={5} value={remixParams.natural} onChange={(e) => setRemixParams({ ...remixParams, natural: Number(e.target.value) })} />
-                          <span>{remixParams.natural}</span>
+                          <span title="%">{remixParams.natural}</span>
                         </div>
                       </div>
                       <div className="remix-actions">

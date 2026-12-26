@@ -838,7 +838,7 @@
 }
 .remix-row {
   display: grid;
-  grid-template-columns: 60px 1fr 40px;
+  grid-template-columns: auto 1fr 45px;
   gap: 8px;
   align-items: center;
   font-size: 11px;
@@ -847,6 +847,8 @@
   font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
+  min-width: fit-content;
+  font-size: 10.5px;
 }
 .remix-row input {
   width: 100%;
@@ -860,7 +862,8 @@
   font-weight: 700;
   text-align: right;
   color: var(--ink-1);
-  min-width: 35px;
+  min-width: 40px;
+  font-size: 11px;
 }
 .remix-actions {
   display: flex;
