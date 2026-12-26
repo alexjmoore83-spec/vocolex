@@ -1,0 +1,73 @@
+{
+  "name": "vocolex",
+  "version": "1.0.0",
+  "description": "Vocolex — Your voice, but make it magic",
+  "author": "Alex @ 2026",
+  "homepage": "./",
+  "main": "dist/electron/main.js",
+  "preload": "dist/electron/preload.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "npm run build:web && npm run build:electron",
+    "build:web": "cd web && npm run build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build:web && npm run build:electron && electron-builder",
+    "dist:mac": "npm run build:web && npm run build:electron && electron-builder -m"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-is-dev": "^3.0.1",
+    "typescript": "~5.6.3",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.alex2026.vocolex",
+    "productName": "Vocolex",
+    "files": [
+      "dist/",
+      "web/dist/",
+      "node_modules/",
+      ".venv/",
+      "voice-engine/",
+      "data/",
+      "icon-512.png"
+    ],
+    "directories": {
+      "buildResources": "."
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.music",
+      "icon": "icon-1024.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "electron/entitlements.mac.plist",
+      "entitlementsInherit": "electron/entitlements.mac.plist"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 110,
+          "y": 150,
+          "type": "file"
+        },
+        {
+          "x": 240,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  }
+}

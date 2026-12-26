@@ -20,6 +20,16 @@ downloads from Hugging Face.
 
 ## Quick start
 
+### As a macOS app (recommended)
+```bash
+cd /Users/alexmoore/Vocolex
+./build-mac-app.sh
+```
+
+This builds a standalone `.dmg` installer. Open it, drag `Vocolex.app` to Applications, then launch from there.
+The app runs the backend server automatically — no terminal needed.
+
+### From the terminal (development)
 ```bash
 cd /Users/alexmoore/Vocolex
 ./start.sh
