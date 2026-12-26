@@ -1,0 +1,16 @@
+# Voice engine environment (voice-engine/.venv, Python 3.12 via uv).
+# Known-good pins — do not bump blindly; Seed-VC 0.4.3 needs this torch/transformers/numpy combo.
+--index-url https://pypi.org/simple
+torch==2.5.1
+torchaudio==2.5.1
+torchvision==0.20.1
+transformers==4.46.3
+huggingface-hub==0.36.2
+tokenizers==0.20.3
+numpy==1.26.4
+seed-vc==0.4.3
+librosa==0.11.0
+soundfile==0.14.0
+munch==4.0.0
+einops==0.8.2
+omegaconf==2.3.1

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+voice-engine/.venv/
+
+# Downloaded voice models (fetched on first AI-voice run)
+voice-engine/checkpoints/
+voice-engine/hf_home/
+
+# Node / frontend build
+web/node_modules/
+web/dist/
+
+# Local library data: SQLite DB, uploads, stems, mixes, voice samples, demos
+data/
+
+# OS / editor / logs
+.DS_Store
+*.log
+*.pid
+.env
+
+# TypeScript incremental build info
+*.tsbuildinfo
