@@ -32,7 +32,7 @@ server automatically — no terminal needed.
 
 ### From the terminal (development)
 ```bash
-cd /Users/alexmoore/Vocolex
+cd ~/Vocolex
 ./start.sh
 ```
 
@@ -132,7 +132,7 @@ mobile bottom nav).
 | Karaoke take mixing | a couple of seconds after you stop |
 | Imported take + auto-align | a few seconds |
 | **My Voice @ 12 steps (Fast)** | **42.6 s song → 293 s (≈4.9 min), i.e. ≈7× song length** |
-| **My Voice @ 12 steps, real song** | **3:54 song (removed removed) → 30 min 23 s, i.e. ≈7.8× song length** |
+| **My Voice @ 12 steps, real song** | **3:54 song ([Test Song] removed) → 30 min 23 s, i.e. ≈7.8× song length** |
 | My Voice @ 20 steps (Balanced) | budget ≈10× song length (e.g. ~40 min for a 4-minute song) |
 | My Voice @ 30 steps (Best) | budget ≈14× song length |
 

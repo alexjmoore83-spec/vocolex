@@ -3,7 +3,7 @@
 ## Project Structure
 
 ```
-/Users/alexmoore/Vocolex/
+~/Vocolex/
 ├── web/                          # React SPA frontend
 │   ├── src/
 │   │   ├── pages/               # Page components
@@ -47,7 +47,7 @@
 ### 1. Run from Terminal (fastest for development)
 
 ```bash
-cd /Users/alexmoore/Vocolex
+cd ~/Vocolex
 ./start.sh
 ```
 
